@@ -1,0 +1,8 @@
+# Raw evidence stays local until it has been reviewed.
+evidence/*
+!evidence/.gitkeep
+logs/
+*.ova
+*.msi
+*.zip
+PUBLISH.cmd

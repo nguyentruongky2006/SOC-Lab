@@ -1,0 +1,101 @@
+[
+ {
+  "alertTime": "2026-12-25T07:18:16.504+0000",
+  "eventTime": "2026-12-25T07:18:05.0480189Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19340063",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"powershell.exe -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAoAFsAVABlAHgAdAAuAEUAbgBjAG8AZABpAG4AZwBdADoAOgBVAFQARgA4AC4ARwBlAHQAUwB0AHIAaQBuAGcAKABbAEMAbwBuAHYAZQByAHQAXQA6ADoARgByAG8AbQBCAGEAcwBlADYANABTAHQAcgBpAG4AZwAoACcAVQAwADkARABMAFUAeABCAFEAaQBCAGoAWQBYAE4AbABJAEQAQQB5AE8AaQBCAG8AWQBYAEoAdABiAEcAVgB6AGMAeQBCADAAWgBYAE4AMABJAEgATgAwAGMAbQBsAHUAWgB3AD0APQAnACkAKQApAA==\\\"",
+   "processId": "0x11dc"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:16.506+0000",
+  "eventTime": "2026-12-25T07:18:05.0656893Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19340064",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "commandLine": "powershell.exe  -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAoAFsAVABlAHgAdAAuAEUAbgBjAG8AZABpAG4AZwBdADoAOgBVAFQARgA4AC4ARwBlAHQAUwB0AHIAaQBuAGcAKABbAEMAbwBuAHYAZQByAHQAXQA6ADoARgByAG8AbQBCAGEAcwBlADYANABTAHQAcgBpAG4AZwAoACcAVQAwADkARABMAFUAeABCAFEAaQBCAGoAWQBYAE4AbABJAEQAQQB5AE8AaQBCAG8AWQBYAEoAdABiAEcAVgB6AGMAeQBCADAAWgBYAE4AMABJAEgATgAwAGMAbQBsAHUAWgB3AD0APQAnACkAKQApAA==",
+   "processId": "0x3894"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:16.506+0000",
+  "eventTime": "2026-12-25T07:18:05.0499027Z",
+  "ruleId": "92057",
+  "level": 12,
+  "description": "Powershell.exe spawned a powershell process which executed a base64 encoded command",
+  "mitre": [
+   "T1059.001"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1286",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"powershell.exe -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAoAFsAVABlAHgAdAAuAEUAbgBjAG8AZABpAG4AZwBdADoAOgBVAFQARgA4AC4ARwBlAHQAUwB0AHIAaQBuAGcAKABbAEMAbwBuAHYAZQByAHQAXQA6ADoARgByAG8AbQBCAGEAcwBlADYANABTAHQAcgBpAG4AZwAoACcAVQAwADkARABMAFUAeABCAFEAaQBCAGoAWQBYAE4AbABJAEQAQQB5AE8AaQBCAG8AWQBYAEoAdABiAEcAVgB6AGMAeQBCADAAWgBYAE4AMABJAEgATgAwAGMAbQBsAHUAWgB3AD0APQAnACkAKQApAA==\\\"",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -NoProfile -ExecutionPolicy Bypass -File \\\"E:\\\\GitHub\\\\SOC-Lab\\\\scripts\\\\00-Run-All.ps1\\\" -Elevated",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-18ad-6b2e-c407-00000000d700}",
+   "processId": "14484",
+   "parentProcessGuid": "{9f2f8e3e-1873-6b2e-4707-00000000d700}",
+   "utcTime": "2026-12-25 07:18:05.047"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:16.510+0000",
+  "eventTime": "2026-12-25T07:18:05.0673565Z",
+  "ruleId": "100110",
+  "level": 12,
+  "description": "SOC-Lab: encoded PowerShell command started by C:\\\\Windows\\\\System32\\\\cmd.exe",
+  "mitre": [
+   "T1059.001",
+   "T1027"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1287",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "powershell.exe  -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAoAFsAVABlAHgAdAAuAEUAbgBjAG8AZABpAG4AZwBdADoAOgBVAFQARgA4AC4ARwBlAHQAUwB0AHIAaQBuAGcAKABbAEMAbwBuAHYAZQByAHQAXQA6ADoARgByAG8AbQBCAGEAcwBlADYANABTAHQAcgBpAG4AZwAoACcAVQAwADkARABMAFUAeABCAFEAaQBCAGoAWQBYAE4AbABJAEQAQQB5AE8AaQBCAG8AWQBYAEoAdABiAEcAVgB6AGMAeQBCADAAWgBYAE4AMABJAEgATgAwAGMAbQBsAHUAWgB3AD0APQAnACkAKQApAA==",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"powershell.exe -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAoAFsAVABlAHgAdAAuAEUAbgBjAG8AZABpAG4AZwBdADoAOgBVAFQARgA4AC4ARwBlAHQAUwB0AHIAaQBuAGcAKABbAEMAbwBuAHYAZQByAHQAXQA6ADoARgByAG8AbQBCAGEAcwBlADYANABTAHQAcgBpAG4AZwAoACcAVQAwADkARABMAFUAeABCAFEAaQBCAGoAWQBYAE4AbABJAEQAQQB5AE8AaQBCAG8AWQBYAEoAdABiAEcAVgB6AGMAeQBCADAAWgBYAE4AMABJAEgATgAwAGMAbQBsAHUAWgB3AD0APQAnACkAKQApAA==\\\"",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-18ad-6b2e-c507-00000000d700}",
+   "processId": "9776",
+   "parentProcessGuid": "{9f2f8e3e-18ad-6b2e-c407-00000000d700}",
+   "utcTime": "2026-12-25 07:18:05.065"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:16.575+0000",
+  "eventTime": "2026-12-25T07:18:05.2384694Z",
+  "ruleId": "91809",
+  "level": 10,
+  "description": "Powershell script may be using Base64 decoding method",
+  "mitre": [
+   "T1140"
+  ],
+  "channel": "Microsoft-Windows-PowerShell/Operational",
+  "eventId": "4104",
+  "recordId": "2186",
+  "data": {
+   "scriptBlockText": "Write-Output ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('U09DLUxBQiBjYXNlIDAyOiBoYXJtbGVzcyB0ZXN0IHN0cmluZw==')))"
+  }
+ }
+]

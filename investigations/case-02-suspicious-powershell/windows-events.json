@@ -1,0 +1,123 @@
+[
+ {
+  "timeUtc": "2026-12-25T06:51:58.399Z",
+  "log": "Security",
+  "eventId": 4688,
+  "recordId": 19334606,
+  "data": {
+   "SubjectUserSid": "S-1-5-21-REDACTED",
+   "SubjectUserName": "labuser",
+   "SubjectDomainName": "WIN11-LAB",
+   "SubjectLogonId": "0xd791a",
+   "NewProcessId": "0x3af8",
+   "NewProcessName": "C:\\Windows\\System32\\cmd.exe",
+   "TokenElevationType": "%%1937",
+   "ProcessId": "0x3ca8",
+   "CommandLine": "\"C:\\WINDOWS\\system32\\cmd.exe\" /c \"powershell.exe -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAoAFsAVABlAHgAdAAuAEUAbgBjAG8AZABpAG4AZwBdADoAOgBVAFQARgA4AC4ARwBlAHQAUwB0AHIAaQBuAGcAKABbAEMAbwBuAHYAZQByAHQAXQA6ADoARgByAG8AbQBCAGEAcwBlADYANABTAHQAcgBpAG4AZwAoACcAVQAwADkARABMAFUAeABCAFEAaQBCAGoAWQBYAE4AbABJAEQAQQB5AE8AaQBCAG8AWQBYAEoAdABiAEcAVgB6AGMAeQBCADAAWgBYAE4AMABJAEgATgAwAGMAbQBsAHUAWgB3AD0APQAnACkAKQApAA==\"",
+   "TargetUserSid": "S-1-0-0",
+   "TargetUserName": "-",
+   "TargetDomainName": "-",
+   "TargetLogonId": "0x0",
+   "ParentProcessName": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "MandatoryLabel": "S-1-16-12288"
+  }
+ },
+ {
+  "timeUtc": "2026-12-25T06:52:35.561Z",
+  "log": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": 1,
+  "recordId": 325,
+  "data": {
+   "RuleName": "-",
+   "UtcTime": "2026-12-25 06:51:58.399",
+   "ProcessGuid": "{9f2f8e3e-128e-6b2e-f405-00000000d700}",
+   "ProcessId": "15096",
+   "Image": "C:\\Windows\\System32\\cmd.exe",
+   "FileVersion": "10.0.26100.9278 (WinBuild.160101.0800)",
+   "Description": "Windows Command Processor",
+   "Product": "Microsoft® Windows® Operating System",
+   "Company": "Microsoft Corporation",
+   "OriginalFileName": "Cmd.Exe",
+   "CommandLine": "\"C:\\WINDOWS\\system32\\cmd.exe\" /c \"powershell.exe -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAoAFsAVABlAHgAdAAuAEUAbgBjAG8AZABpAG4AZwBdADoAOgBVAFQARgA4AC4ARwBlAHQAUwB0AHIAaQBuAGcAKABbAEMAbwBuAHYAZQByAHQAXQA6ADoARgByAG8AbQBCAGEAcwBlADYANABTAHQAcgBpAG4AZwAoACcAVQAwADkARABMAFUAeABCAFEAaQBCAGoAWQBYAE4AbABJAEQAQQB5AE8AaQBCAG8AWQBYAEoAdABiAEcAVgB6AGMAeQBCADAAWgBYAE4AMABJAEgATgAwAGMAbQBsAHUAWgB3AD0APQAnACkAKQApAA==\"",
+   "CurrentDirectory": "C:\\WINDOWS\\system32\\",
+   "User": "WIN11-LAB\\labuser",
+   "LogonGuid": "{9f2f8e3e-0189-6b2e-1a79-0d0000000000}",
+   "LogonId": "0xd791a",
+   "TerminalSessionId": "1",
+   "IntegrityLevel": "High",
+   "Hashes": "SHA256=97AC98B1A92C286054CCE55239CFCCDFC23A5517BD07FE693072C9CA96C7DABB",
+   "ParentProcessGuid": "{9f2f8e3e-110d-6b2e-3705-00000000d700}",
+   "ParentProcessId": "15528",
+   "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "ParentCommandLine": "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File \"E:\\GitHub\\SOC-Lab\\scripts\\00-Run-All.ps1\" -Elevated ",
+   "ParentUser": "WIN11-LAB\\labuser"
+  }
+ },
+ {
+  "timeUtc": "2026-12-25T06:52:35.594Z",
+  "log": "Security",
+  "eventId": 4688,
+  "recordId": 19335072,
+  "data": {
+   "SubjectUserSid": "S-1-5-21-REDACTED",
+   "SubjectUserName": "labuser",
+   "SubjectDomainName": "WIN11-LAB",
+   "SubjectLogonId": "0xd791a",
+   "NewProcessId": "0xb1c",
+   "NewProcessName": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "TokenElevationType": "%%1937",
+   "ProcessId": "0x3af8",
+   "CommandLine": "powershell.exe  -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAoAFsAVABlAHgAdAAuAEUAbgBjAG8AZABpAG4AZwBdADoAOgBVAFQARgA4AC4ARwBlAHQAUwB0AHIAaQBuAGcAKABbAEMAbwBuAHYAZQByAHQAXQA6ADoARgByAG8AbQBCAGEAcwBlADYANABTAHQAcgBpAG4AZwAoACcAVQAwADkARABMAFUAeABCAFEAaQBCAGoAWQBYAE4AbABJAEQAQQB5AE8AaQBCAG8AWQBYAEoAdABiAEcAVgB6AGMAeQBCADAAWgBYAE4AMABJAEgATgAwAGMAbQBsAHUAWgB3AD0APQAnACkAKQApAA==",
+   "TargetUserSid": "S-1-0-0",
+   "TargetUserName": "-",
+   "TargetDomainName": "-",
+   "TargetLogonId": "0x0",
+   "ParentProcessName": "C:\\Windows\\System32\\cmd.exe",
+   "MandatoryLabel": "S-1-16-12288"
+  }
+ },
+ {
+  "timeUtc": "2026-12-25T06:52:45.603Z",
+  "log": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": 1,
+  "recordId": 335,
+  "data": {
+   "RuleName": "-",
+   "UtcTime": "2026-12-25 06:52:35.594",
+   "ProcessGuid": "{9f2f8e3e-12b3-6b2e-f905-00000000d700}",
+   "ProcessId": "2844",
+   "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+   "FileVersion": "10.0.26100.9278 (WinBuild.160101.0800)",
+   "Description": "Windows PowerShell",
+   "Product": "Microsoft® Windows® Operating System",
+   "Company": "Microsoft Corporation",
+   "OriginalFileName": "PowerShell.EXE",
+   "CommandLine": "powershell.exe  -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAoAFsAVABlAHgAdAAuAEUAbgBjAG8AZABpAG4AZwBdADoAOgBVAFQARgA4AC4ARwBlAHQAUwB0AHIAaQBuAGcAKABbAEMAbwBuAHYAZQByAHQAXQA6ADoARgByAG8AbQBCAGEAcwBlADYANABTAHQAcgBpAG4AZwAoACcAVQAwADkARABMAFUAeABCAFEAaQBCAGoAWQBYAE4AbABJAEQAQQB5AE8AaQBCAG8AWQBYAEoAdABiAEcAVgB6AGMAeQBCADAAWgBYAE4AMABJAEgATgAwAGMAbQBsAHUAWgB3AD0APQAnACkAKQApAA==",
+   "CurrentDirectory": "C:\\Windows\\System32\\",
+   "User": "WIN11-LAB\\labuser",
+   "LogonGuid": "{9f2f8e3e-0189-6b2e-1a79-0d0000000000}",
+   "LogonId": "0xd791a",
+   "TerminalSessionId": "1",
+   "IntegrityLevel": "High",
+   "Hashes": "SHA256=8BB6FA8C283B4D92120B1EF249A9B311B0F804D4CABBE9981159976C8BE76A5E",
+   "ParentProcessGuid": "{9f2f8e3e-128e-6b2e-f405-00000000d700}",
+   "ParentProcessId": "15096",
+   "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+   "ParentCommandLine": "\"C:\\WINDOWS\\system32\\cmd.exe\" /c \"powershell.exe -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAoAFsAVABlAHgAdAAuAEUAbgBjAG8AZABpAG4AZwBdADoAOgBVAFQARgA4AC4ARwBlAHQAUwB0AHIAaQBuAGcAKABbAEMAbwBuAHYAZQByAHQAXQA6ADoARgByAG8AbQBCAGEAcwBlADYANABTAHQAcgBpAG4AZwAoACcAVQAwADkARABMAFUAeABCAFEAaQBCAGoAWQBYAE4AbABJAEQAQQB5AE8AaQBCAG8AWQBYAEoAdABiAEcAVgB6AGMAeQBCADAAWgBYAE4AMABJAEgATgAwAGMAbQBsAHUAWgB3AD0APQAnACkAKQApAA==\"",
+   "ParentUser": "WIN11-LAB\\labuser"
+  }
+ },
+ {
+  "timeUtc": "2026-12-25T06:52:54.627Z",
+  "log": "Microsoft-Windows-PowerShell/Operational",
+  "eventId": 4104,
+  "recordId": 2049,
+  "data": {
+   "MessageNumber": "1",
+   "MessageTotal": "1",
+   "ScriptBlockText": "Write-Output ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('U09DLUxBQiBjYXNlIDAyOiBoYXJtbGVzcyB0ZXN0IHN0cmluZw==')))",
+   "ScriptBlockId": "9fcc8ffa-a4fa-4daa-9088-5e15217eebf7",
+   "Path": null
+  }
+ }
+]

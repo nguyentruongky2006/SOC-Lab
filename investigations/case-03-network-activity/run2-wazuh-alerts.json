@@ -1,0 +1,215 @@
+[
+ {
+  "alertTime": "2026-12-25T07:18:21.822+0000",
+  "eventTime": "2026-12-25T07:18:10.3485430Z",
+  "ruleId": "92213",
+  "level": 15,
+  "description": "Executable file dropped in folder commonly used by malware",
+  "mitre": [
+   "T1105"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "11",
+  "recordId": "1291",
+  "data": {
+   "image": "C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "targetFilename": "C:\\\\Users\\\\labuser\\\\AppData\\\\Local\\\\Temp\\\\soc-lab-case03.ps1",
+   "processGuid": "{9f2f8e3e-1873-6b2e-4707-00000000d700}",
+   "processId": "4572",
+   "utcTime": "2026-12-25 07:18:10.348"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:21.825+0000",
+  "eventTime": "2026-12-25T07:18:10.3537194Z",
+  "ruleId": "92029",
+  "level": 6,
+  "description": "Powershell executed script from suspicious location",
+  "mitre": [
+   "T1059.001"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1292",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -NoProfile -ExecutionPolicy Bypass -File C:\\\\Users\\\\labuser\\\\AppData\\\\Local\\\\Temp\\\\soc-lab-case03.ps1",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -NoProfile -ExecutionPolicy Bypass -File \\\"E:\\\\GitHub\\\\SOC-Lab\\\\scripts\\\\00-Run-All.ps1\\\" -Elevated",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-18b2-6b2e-c607-00000000d700}",
+   "processId": "5132",
+   "parentProcessGuid": "{9f2f8e3e-1873-6b2e-4707-00000000d700}",
+   "utcTime": "2026-12-25 07:18:10.351"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:21.831+0000",
+  "eventTime": "2026-12-25T07:18:10.3516696Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19340066",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -NoProfile -ExecutionPolicy Bypass -File C:\\\\Users\\\\labuser\\\\AppData\\\\Local\\\\Temp\\\\soc-lab-case03.ps1",
+   "processId": "0x11dc"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:23.627+0000",
+  "eventTime": "2026-12-25T07:18:12.1750923Z",
+  "ruleId": "100121",
+  "level": 6,
+  "description": "SOC-Lab: PowerShell connected to external address 104.20.23.154:443",
+  "mitre": [
+   "T1071.001"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "3",
+  "recordId": "1294",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "destinationIp": "104.20.23.154",
+   "destinationPort": "443",
+   "protocol": "tcp",
+   "processGuid": "{9f2f8e3e-18b2-6b2e-c607-00000000d700}",
+   "processId": "5132",
+   "utcTime": "2026-12-25 07:18:11.023"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:23.629+0000",
+  "eventTime": "2026-12-25T07:18:12.8863355Z",
+  "ruleId": "100120",
+  "level": 3,
+  "description": "SOC-Lab: PowerShell resolved example.com",
+  "mitre": [
+   "T1071.004"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "22",
+  "recordId": "1295",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "queryName": "example.com",
+   "queryResults": "172.66.147.243;104.20.23.154;",
+   "processGuid": "{9f2f8e3e-18b2-6b2e-c607-00000000d700}",
+   "processId": "5132",
+   "utcTime": "2026-12-25 07:18:10.904"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:23.630+0000",
+  "eventTime": "2026-12-25T07:18:12.8863876Z",
+  "ruleId": "100120",
+  "level": 3,
+  "description": "SOC-Lab: PowerShell resolved example.com",
+  "mitre": [
+   "T1071.004"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "22",
+  "recordId": "1296",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "queryName": "example.com",
+   "queryResults": "::ffff:104.20.23.154;::ffff:172.66.147.243;",
+   "processGuid": "{9f2f8e3e-18b2-6b2e-c607-00000000d700}",
+   "processId": "5132",
+   "utcTime": "2026-12-25 07:18:10.996"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:28.626+0000",
+  "eventTime": "2026-12-25T07:18:17.1837712Z",
+  "ruleId": "100122",
+  "level": 10,
+  "description": "SOC-Lab: PowerShell DNS query followed by external connection to 104.20.23.154:443",
+  "mitre": [
+   "T1071.001"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "3",
+  "recordId": "1297",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "destinationIp": "104.20.23.154",
+   "destinationPort": "443",
+   "protocol": "tcp",
+   "processGuid": "{9f2f8e3e-18b2-6b2e-c607-00000000d700}",
+   "processId": "5132",
+   "utcTime": "2026-12-25 07:18:16.053"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:33.630+0000",
+  "eventTime": "2026-12-25T07:18:22.1952075Z",
+  "ruleId": "100122",
+  "level": 10,
+  "description": "SOC-Lab: PowerShell DNS query followed by external connection to 104.20.23.154:443",
+  "mitre": [
+   "T1071.001"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "3",
+  "recordId": "1298",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "destinationIp": "104.20.23.154",
+   "destinationPort": "443",
+   "protocol": "tcp",
+   "processGuid": "{9f2f8e3e-18b2-6b2e-c607-00000000d700}",
+   "processId": "5132",
+   "utcTime": "2026-12-25 07:18:21.076"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:38.633+0000",
+  "eventTime": "2026-12-25T07:18:27.2058896Z",
+  "ruleId": "100122",
+  "level": 10,
+  "description": "SOC-Lab: PowerShell DNS query followed by external connection to 104.20.23.154:443",
+  "mitre": [
+   "T1071.001"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "3",
+  "recordId": "1299",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "destinationIp": "104.20.23.154",
+   "destinationPort": "443",
+   "protocol": "tcp",
+   "processGuid": "{9f2f8e3e-18b2-6b2e-c607-00000000d700}",
+   "processId": "5132",
+   "utcTime": "2026-12-25 07:18:26.117"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:43.557+0000",
+  "eventTime": "2026-12-25T07:18:32.2140946Z",
+  "ruleId": "100122",
+  "level": 10,
+  "description": "SOC-Lab: PowerShell DNS query followed by external connection to 104.20.23.154:443",
+  "mitre": [
+   "T1071.001"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "3",
+  "recordId": "1308",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "destinationIp": "104.20.23.154",
+   "destinationPort": "443",
+   "protocol": "tcp",
+   "processGuid": "{9f2f8e3e-18b2-6b2e-c607-00000000d700}",
+   "processId": "5132",
+   "utcTime": "2026-12-25 07:18:31.141"
+  }
+ }
+]

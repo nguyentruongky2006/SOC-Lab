@@ -1,0 +1,1062 @@
+[
+ {
+  "alertTime": "2026-12-25T07:17:29.736+0000",
+  "eventTime": "2026-12-25T07:17:18.8297408Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19339844",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass1 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "processId": "0x11dc"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:29.738+0000",
+  "eventTime": "2026-12-25T07:17:18.8316329Z",
+  "ruleId": "92004",
+  "level": 4,
+  "description": "Powershell process spawned Windows command shell instance",
+  "mitre": [
+   "T1059.003"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1070",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass1 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -NoProfile -ExecutionPolicy Bypass -File \\\"E:\\\\GitHub\\\\SOC-Lab\\\\scripts\\\\00-Run-All.ps1\\\" -Elevated",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-187e-6b2e-5e07-00000000d700}",
+   "processId": "10628",
+   "parentProcessGuid": "{9f2f8e3e-1873-6b2e-4707-00000000d700}",
+   "utcTime": "2026-12-25 07:17:18.829"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:29.741+0000",
+  "eventTime": "2026-12-25T07:17:18.8494276Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19339845",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass1 /user:lab_bruteforce",
+   "processId": "0x2984"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:29.743+0000",
+  "eventTime": "2026-12-25T07:17:18.8510374Z",
+  "ruleId": "92036",
+  "level": 3,
+  "description": "A C:\\\\Windows\\\\System32\\\\net.exe binary was started by a Windows cmd shell",
+  "mitre": [
+   "T1059.003",
+   "T1574.001"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1071",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass1 /user:lab_bruteforce",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass1 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-187e-6b2e-5f07-00000000d700}",
+   "processId": "3992",
+   "parentProcessGuid": "{9f2f8e3e-187e-6b2e-5e07-00000000d700}",
+   "utcTime": "2026-12-25 07:17:18.849"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:29.761+0000",
+  "eventTime": "2026-12-25T07:17:18.8784865Z",
+  "ruleId": "60122",
+  "level": 5,
+  "description": "Logon Failure - Unknown user or bad password",
+  "mitre": [
+   "T1531"
+  ],
+  "channel": "Security",
+  "eventId": "4625",
+  "recordId": "19339850",
+  "data": {
+   "targetUserName": "lab_bruteforce",
+   "status": "0xc000006d",
+   "subStatus": "0xc0000064",
+   "logonType": "3",
+   "ipAddress": "127.0.0.1",
+   "ipPort": "59904",
+   "authenticationPackageName": "NTLM",
+   "processId": "0x0"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:34.246+0000",
+  "eventTime": "2026-12-25T07:17:23.0323391Z",
+  "ruleId": "92004",
+  "level": 4,
+  "description": "Powershell process spawned Windows command shell instance",
+  "mitre": [
+   "T1059.003"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1093",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass2 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -NoProfile -ExecutionPolicy Bypass -File \\\"E:\\\\GitHub\\\\SOC-Lab\\\\scripts\\\\00-Run-All.ps1\\\" -Elevated",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-1883-6b2e-6807-00000000d700}",
+   "processId": "10244",
+   "parentProcessGuid": "{9f2f8e3e-1873-6b2e-4707-00000000d700}",
+   "utcTime": "2026-12-25 07:17:23.029"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:34.249+0000",
+  "eventTime": "2026-12-25T07:17:23.0525879Z",
+  "ruleId": "92036",
+  "level": 3,
+  "description": "A C:\\\\Windows\\\\System32\\\\net.exe binary was started by a Windows cmd shell",
+  "mitre": [
+   "T1059.003",
+   "T1574.001"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1094",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass2 /user:lab_bruteforce",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass2 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-1883-6b2e-6907-00000000d700}",
+   "processId": "15004",
+   "parentProcessGuid": "{9f2f8e3e-1883-6b2e-6807-00000000d700}",
+   "utcTime": "2026-12-25 07:17:23.050"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:34.278+0000",
+  "eventTime": "2026-12-25T07:17:23.0299953Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19339861",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass2 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "processId": "0x11dc"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:34.286+0000",
+  "eventTime": "2026-12-25T07:17:23.0509257Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19339862",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass2 /user:lab_bruteforce",
+   "processId": "0x2804"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:34.301+0000",
+  "eventTime": "2026-12-25T07:17:23.0777755Z",
+  "ruleId": "60122",
+  "level": 5,
+  "description": "Logon Failure - Unknown user or bad password",
+  "mitre": [
+   "T1531"
+  ],
+  "channel": "Security",
+  "eventId": "4625",
+  "recordId": "19339868",
+  "data": {
+   "targetUserName": "lab_bruteforce",
+   "status": "0xc000006d",
+   "subStatus": "0xc0000064",
+   "logonType": "3",
+   "ipAddress": "127.0.0.1",
+   "ipPort": "59906",
+   "authenticationPackageName": "NTLM",
+   "processId": "0x0"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:37.663+0000",
+  "eventTime": "2026-12-25T07:17:27.1378276Z",
+  "ruleId": "92004",
+  "level": 4,
+  "description": "Powershell process spawned Windows command shell instance",
+  "mitre": [
+   "T1059.003"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1112",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass3 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -NoProfile -ExecutionPolicy Bypass -File \\\"E:\\\\GitHub\\\\SOC-Lab\\\\scripts\\\\00-Run-All.ps1\\\" -Elevated",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-1887-6b2e-7007-00000000d700}",
+   "processId": "15620",
+   "parentProcessGuid": "{9f2f8e3e-1873-6b2e-4707-00000000d700}",
+   "utcTime": "2026-12-25 07:17:27.135"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:37.666+0000",
+  "eventTime": "2026-12-25T07:17:27.1588736Z",
+  "ruleId": "92036",
+  "level": 3,
+  "description": "A C:\\\\Windows\\\\System32\\\\net.exe binary was started by a Windows cmd shell",
+  "mitre": [
+   "T1059.003",
+   "T1574.001"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1113",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass3 /user:lab_bruteforce",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass3 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-1887-6b2e-7107-00000000d700}",
+   "processId": "11764",
+   "parentProcessGuid": "{9f2f8e3e-1887-6b2e-7007-00000000d700}",
+   "utcTime": "2026-12-25 07:17:27.157"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:37.991+0000",
+  "eventTime": "2026-12-25T07:17:27.1360758Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19339883",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass3 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "processId": "0x11dc"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:37.994+0000",
+  "eventTime": "2026-12-25T07:17:27.1571722Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19339884",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass3 /user:lab_bruteforce",
+   "processId": "0x3d04"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:38.004+0000",
+  "eventTime": "2026-12-25T07:17:27.1811074Z",
+  "ruleId": "60122",
+  "level": 5,
+  "description": "Logon Failure - Unknown user or bad password",
+  "mitre": [
+   "T1531"
+  ],
+  "channel": "Security",
+  "eventId": "4625",
+  "recordId": "19339889",
+  "data": {
+   "targetUserName": "lab_bruteforce",
+   "status": "0xc000006d",
+   "subStatus": "0xc0000064",
+   "logonType": "3",
+   "ipAddress": "127.0.0.1",
+   "ipPort": "59908",
+   "authenticationPackageName": "NTLM",
+   "processId": "0x0"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:41.940+0000",
+  "eventTime": "2026-12-25T07:17:31.3164627Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19339971",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass4 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "processId": "0x11dc"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:41.943+0000",
+  "eventTime": "2026-12-25T07:17:31.3381558Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19339972",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass4 /user:lab_bruteforce",
+   "processId": "0x18f8"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:41.951+0000",
+  "eventTime": "2026-12-25T07:17:31.3615388Z",
+  "ruleId": "60122",
+  "level": 5,
+  "description": "Logon Failure - Unknown user or bad password",
+  "mitre": [
+   "T1531"
+  ],
+  "channel": "Security",
+  "eventId": "4625",
+  "recordId": "19339977",
+  "data": {
+   "targetUserName": "lab_bruteforce",
+   "status": "0xc000006d",
+   "subStatus": "0xc0000064",
+   "logonType": "3",
+   "ipAddress": "127.0.0.1",
+   "ipPort": "59910",
+   "authenticationPackageName": "NTLM",
+   "processId": "0x0"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:42.588+0000",
+  "eventTime": "2026-12-25T07:17:31.3186703Z",
+  "ruleId": "92004",
+  "level": 4,
+  "description": "Powershell process spawned Windows command shell instance",
+  "mitre": [
+   "T1059.003"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1254",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass4 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -NoProfile -ExecutionPolicy Bypass -File \\\"E:\\\\GitHub\\\\SOC-Lab\\\\scripts\\\\00-Run-All.ps1\\\" -Elevated",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-188b-6b2e-b607-00000000d700}",
+   "processId": "6392",
+   "parentProcessGuid": "{9f2f8e3e-1873-6b2e-4707-00000000d700}",
+   "utcTime": "2026-12-25 07:17:31.316"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:42.590+0000",
+  "eventTime": "2026-12-25T07:17:31.3398809Z",
+  "ruleId": "92036",
+  "level": 3,
+  "description": "A C:\\\\Windows\\\\System32\\\\net.exe binary was started by a Windows cmd shell",
+  "mitre": [
+   "T1059.003",
+   "T1574.001"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1255",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass4 /user:lab_bruteforce",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass4 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-188b-6b2e-b707-00000000d700}",
+   "processId": "17088",
+   "parentProcessGuid": "{9f2f8e3e-188b-6b2e-b607-00000000d700}",
+   "utcTime": "2026-12-25 07:17:31.338"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:46.716+0000",
+  "eventTime": "2026-12-25T07:17:35.4209002Z",
+  "ruleId": "92004",
+  "level": 4,
+  "description": "Powershell process spawned Windows command shell instance",
+  "mitre": [
+   "T1059.003"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1258",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass5 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -NoProfile -ExecutionPolicy Bypass -File \\\"E:\\\\GitHub\\\\SOC-Lab\\\\scripts\\\\00-Run-All.ps1\\\" -Elevated",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-188f-6b2e-b807-00000000d700}",
+   "processId": "17584",
+   "parentProcessGuid": "{9f2f8e3e-1873-6b2e-4707-00000000d700}",
+   "utcTime": "2026-12-25 07:17:35.419"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:46.719+0000",
+  "eventTime": "2026-12-25T07:17:35.4364822Z",
+  "ruleId": "92036",
+  "level": 3,
+  "description": "A C:\\\\Windows\\\\System32\\\\net.exe binary was started by a Windows cmd shell",
+  "mitre": [
+   "T1059.003",
+   "T1574.001"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1259",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass5 /user:lab_bruteforce",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass5 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-188f-6b2e-b907-00000000d700}",
+   "processId": "17276",
+   "parentProcessGuid": "{9f2f8e3e-188f-6b2e-b807-00000000d700}",
+   "utcTime": "2026-12-25 07:17:35.434"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:46.731+0000",
+  "eventTime": "2026-12-25T07:17:35.4191181Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19339993",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass5 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "processId": "0x11dc"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:46.772+0000",
+  "eventTime": "2026-12-25T07:17:35.4346441Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19339994",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass5 /user:lab_bruteforce",
+   "processId": "0x44b0"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:46.779+0000",
+  "eventTime": "2026-12-25T07:17:35.4552442Z",
+  "ruleId": "100100",
+  "level": 9,
+  "description": "SOC-Lab: 5 failed logons for account lab_bruteforce within 120 seconds",
+  "mitre": [
+   "T1110"
+  ],
+  "channel": "Security",
+  "eventId": "4625",
+  "recordId": "19339999",
+  "data": {
+   "targetUserName": "lab_bruteforce",
+   "status": "0xc000006d",
+   "subStatus": "0xc0000064",
+   "logonType": "3",
+   "ipAddress": "127.0.0.1",
+   "ipPort": "59912",
+   "authenticationPackageName": "NTLM",
+   "processId": "0x0"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:50.838+0000",
+  "eventTime": "2026-12-25T07:17:39.5202736Z",
+  "ruleId": "92004",
+  "level": 4,
+  "description": "Powershell process spawned Windows command shell instance",
+  "mitre": [
+   "T1059.003"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1264",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass6 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -NoProfile -ExecutionPolicy Bypass -File \\\"E:\\\\GitHub\\\\SOC-Lab\\\\scripts\\\\00-Run-All.ps1\\\" -Elevated",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-1893-6b2e-ba07-00000000d700}",
+   "processId": "9660",
+   "parentProcessGuid": "{9f2f8e3e-1873-6b2e-4707-00000000d700}",
+   "utcTime": "2026-12-25 07:17:39.518"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:50.841+0000",
+  "eventTime": "2026-12-25T07:17:39.5372085Z",
+  "ruleId": "92036",
+  "level": 3,
+  "description": "A C:\\\\Windows\\\\System32\\\\net.exe binary was started by a Windows cmd shell",
+  "mitre": [
+   "T1059.003",
+   "T1574.001"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1265",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass6 /user:lab_bruteforce",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass6 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-1893-6b2e-bb07-00000000d700}",
+   "processId": "14208",
+   "parentProcessGuid": "{9f2f8e3e-1893-6b2e-ba07-00000000d700}",
+   "utcTime": "2026-12-25 07:17:39.535"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:50.847+0000",
+  "eventTime": "2026-12-25T07:17:39.5184649Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19340002",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass6 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "processId": "0x11dc"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:50.849+0000",
+  "eventTime": "2026-12-25T07:17:39.5352873Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19340003",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass6 /user:lab_bruteforce",
+   "processId": "0x25bc"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:50.854+0000",
+  "eventTime": "2026-12-25T07:17:39.5551870Z",
+  "ruleId": "60122",
+  "level": 5,
+  "description": "Logon Failure - Unknown user or bad password",
+  "mitre": [
+   "T1531"
+  ],
+  "channel": "Security",
+  "eventId": "4625",
+  "recordId": "19340008",
+  "data": {
+   "targetUserName": "lab_bruteforce",
+   "status": "0xc000006d",
+   "subStatus": "0xc0000064",
+   "logonType": "3",
+   "ipAddress": "127.0.0.1",
+   "ipPort": "59914",
+   "authenticationPackageName": "NTLM",
+   "processId": "0x0"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:54.963+0000",
+  "eventTime": "2026-12-25T07:17:43.6205868Z",
+  "ruleId": "92004",
+  "level": 4,
+  "description": "Powershell process spawned Windows command shell instance",
+  "mitre": [
+   "T1059.003"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1268",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass7 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -NoProfile -ExecutionPolicy Bypass -File \\\"E:\\\\GitHub\\\\SOC-Lab\\\\scripts\\\\00-Run-All.ps1\\\" -Elevated",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-1897-6b2e-bc07-00000000d700}",
+   "processId": "12048",
+   "parentProcessGuid": "{9f2f8e3e-1873-6b2e-4707-00000000d700}",
+   "utcTime": "2026-12-25 07:17:43.618"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:54.964+0000",
+  "eventTime": "2026-12-25T07:17:43.6389496Z",
+  "ruleId": "92036",
+  "level": 3,
+  "description": "A C:\\\\Windows\\\\System32\\\\net.exe binary was started by a Windows cmd shell",
+  "mitre": [
+   "T1059.003",
+   "T1574.001"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1269",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass7 /user:lab_bruteforce",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass7 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-1897-6b2e-bd07-00000000d700}",
+   "processId": "16564",
+   "parentProcessGuid": "{9f2f8e3e-1897-6b2e-bc07-00000000d700}",
+   "utcTime": "2026-12-25 07:17:43.637"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:54.971+0000",
+  "eventTime": "2026-12-25T07:17:43.6190058Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19340013",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass7 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "processId": "0x11dc"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:54.974+0000",
+  "eventTime": "2026-12-25T07:17:43.6372108Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19340014",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass7 /user:lab_bruteforce",
+   "processId": "0x2f10"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:54.982+0000",
+  "eventTime": "2026-12-25T07:17:43.6568309Z",
+  "ruleId": "60122",
+  "level": 5,
+  "description": "Logon Failure - Unknown user or bad password",
+  "mitre": [
+   "T1531"
+  ],
+  "channel": "Security",
+  "eventId": "4625",
+  "recordId": "19340019",
+  "data": {
+   "targetUserName": "lab_bruteforce",
+   "status": "0xc000006d",
+   "subStatus": "0xc0000064",
+   "logonType": "3",
+   "ipAddress": "127.0.0.1",
+   "ipPort": "59916",
+   "authenticationPackageName": "NTLM",
+   "processId": "0x0"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:58.923+0000",
+  "eventTime": "2026-12-25T07:17:47.7194130Z",
+  "ruleId": "92004",
+  "level": 4,
+  "description": "Powershell process spawned Windows command shell instance",
+  "mitre": [
+   "T1059.003"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1274",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass8 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -NoProfile -ExecutionPolicy Bypass -File \\\"E:\\\\GitHub\\\\SOC-Lab\\\\scripts\\\\00-Run-All.ps1\\\" -Elevated",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-189b-6b2e-be07-00000000d700}",
+   "processId": "1464",
+   "parentProcessGuid": "{9f2f8e3e-1873-6b2e-4707-00000000d700}",
+   "utcTime": "2026-12-25 07:17:47.717"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:58.926+0000",
+  "eventTime": "2026-12-25T07:17:47.7346441Z",
+  "ruleId": "92036",
+  "level": 3,
+  "description": "A C:\\\\Windows\\\\System32\\\\net.exe binary was started by a Windows cmd shell",
+  "mitre": [
+   "T1059.003",
+   "T1574.001"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1275",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass8 /user:lab_bruteforce",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass8 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-189b-6b2e-bf07-00000000d700}",
+   "processId": "16332",
+   "parentProcessGuid": "{9f2f8e3e-189b-6b2e-be07-00000000d700}",
+   "utcTime": "2026-12-25 07:17:47.732"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:59.096+0000",
+  "eventTime": "2026-12-25T07:17:47.7173510Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19340022",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass8 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "processId": "0x11dc"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:59.097+0000",
+  "eventTime": "2026-12-25T07:17:47.7328705Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19340023",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass8 /user:lab_bruteforce",
+   "processId": "0x5b8"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:17:59.103+0000",
+  "eventTime": "2026-12-25T07:17:47.7532648Z",
+  "ruleId": "60122",
+  "level": 5,
+  "description": "Logon Failure - Unknown user or bad password",
+  "mitre": [
+   "T1531"
+  ],
+  "channel": "Security",
+  "eventId": "4625",
+  "recordId": "19340028",
+  "data": {
+   "targetUserName": "lab_bruteforce",
+   "status": "0xc000006d",
+   "subStatus": "0xc0000064",
+   "logonType": "3",
+   "ipAddress": "127.0.0.1",
+   "ipPort": "59918",
+   "authenticationPackageName": "NTLM",
+   "processId": "0x0"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:02.913+0000",
+  "eventTime": "2026-12-25T07:17:51.8160661Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19340032",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass9 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "processId": "0x11dc"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:02.915+0000",
+  "eventTime": "2026-12-25T07:17:51.8314012Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19340033",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass9 /user:lab_bruteforce",
+   "processId": "0x3078"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:02.920+0000",
+  "eventTime": "2026-12-25T07:17:51.8510909Z",
+  "ruleId": "60204",
+  "level": 10,
+  "description": "Multiple Windows Logon Failures",
+  "mitre": [
+   "T1110"
+  ],
+  "channel": "Security",
+  "eventId": "4625",
+  "recordId": "19340038",
+  "data": {
+   "targetUserName": "lab_bruteforce",
+   "status": "0xc000006d",
+   "subStatus": "0xc0000064",
+   "logonType": "3",
+   "ipAddress": "127.0.0.1",
+   "ipPort": "59920",
+   "authenticationPackageName": "NTLM",
+   "processId": "0x0"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:03.209+0000",
+  "eventTime": "2026-12-25T07:17:51.8178476Z",
+  "ruleId": "92004",
+  "level": 4,
+  "description": "Powershell process spawned Windows command shell instance",
+  "mitre": [
+   "T1059.003"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1278",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass9 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -NoProfile -ExecutionPolicy Bypass -File \\\"E:\\\\GitHub\\\\SOC-Lab\\\\scripts\\\\00-Run-All.ps1\\\" -Elevated",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-189f-6b2e-c007-00000000d700}",
+   "processId": "12408",
+   "parentProcessGuid": "{9f2f8e3e-1873-6b2e-4707-00000000d700}",
+   "utcTime": "2026-12-25 07:17:51.815"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:03.211+0000",
+  "eventTime": "2026-12-25T07:17:51.8335305Z",
+  "ruleId": "92036",
+  "level": 3,
+  "description": "A C:\\\\Windows\\\\System32\\\\net.exe binary was started by a Windows cmd shell",
+  "mitre": [
+   "T1059.003",
+   "T1574.001"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1279",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass9 /user:lab_bruteforce",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass9 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-189f-6b2e-c107-00000000d700}",
+   "processId": "12112",
+   "parentProcessGuid": "{9f2f8e3e-189f-6b2e-c007-00000000d700}",
+   "utcTime": "2026-12-25 07:17:51.831"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:06.419+0000",
+  "eventTime": "2026-12-25T07:17:55.9160943Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19340054",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass10 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "processId": "0x11dc"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:06.421+0000",
+  "eventTime": "2026-12-25T07:17:55.9340227Z",
+  "ruleId": "67027",
+  "level": 3,
+  "description": "A process was created.",
+  "mitre": [],
+  "channel": "Security",
+  "eventId": "4688",
+  "recordId": "19340055",
+  "data": {
+   "subjectUserName": "labuser",
+   "newProcessName": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass10 /user:lab_bruteforce",
+   "processId": "0x49c0"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:06.427+0000",
+  "eventTime": "2026-12-25T07:17:55.9547799Z",
+  "ruleId": "60122",
+  "level": 5,
+  "description": "Logon Failure - Unknown user or bad password",
+  "mitre": [
+   "T1531"
+  ],
+  "channel": "Security",
+  "eventId": "4625",
+  "recordId": "19340060",
+  "data": {
+   "targetUserName": "lab_bruteforce",
+   "status": "0xc000006d",
+   "subStatus": "0xc0000064",
+   "logonType": "3",
+   "ipAddress": "127.0.0.1",
+   "ipPort": "59922",
+   "authenticationPackageName": "NTLM",
+   "processId": "0x0"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:07.338+0000",
+  "eventTime": "2026-12-25T07:17:55.9176691Z",
+  "ruleId": "92004",
+  "level": 4,
+  "description": "Powershell process spawned Windows command shell instance",
+  "mitre": [
+   "T1059.003"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1282",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+   "commandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass10 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -NoProfile -ExecutionPolicy Bypass -File \\\"E:\\\\GitHub\\\\SOC-Lab\\\\scripts\\\\00-Run-All.ps1\\\" -Elevated",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-18a3-6b2e-c207-00000000d700}",
+   "processId": "18880",
+   "parentProcessGuid": "{9f2f8e3e-1873-6b2e-4707-00000000d700}",
+   "utcTime": "2026-12-25 07:17:55.916"
+  }
+ },
+ {
+  "alertTime": "2026-12-25T07:18:07.339+0000",
+  "eventTime": "2026-12-25T07:17:55.9359651Z",
+  "ruleId": "92036",
+  "level": 3,
+  "description": "A C:\\\\Windows\\\\System32\\\\net.exe binary was started by a Windows cmd shell",
+  "mitre": [
+   "T1059.003",
+   "T1574.001"
+  ],
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "eventId": "1",
+  "recordId": "1283",
+  "data": {
+   "image": "C:\\\\Windows\\\\System32\\\\net.exe",
+   "parentImage": "C:\\\\Windows\\\\System32\\\\cmd.exe",
+   "commandLine": "net  use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass10 /user:lab_bruteforce",
+   "parentCommandLine": "\\\"C:\\\\WINDOWS\\\\system32\\\\cmd.exe\\\" /c \\\"net use \\\\\\\\127.0.0.1\\\\IPC$ WrongPass10 /user:lab_bruteforce &lt;nul &gt;nul 2&gt;&amp;1\\\"",
+   "integrityLevel": "High",
+   "processGuid": "{9f2f8e3e-18a3-6b2e-c307-00000000d700}",
+   "processId": "4480",
+   "parentProcessGuid": "{9f2f8e3e-18a3-6b2e-c207-00000000d700}",
+   "utcTime": "2026-12-25 07:17:55.933"
+  }
+ }
+]

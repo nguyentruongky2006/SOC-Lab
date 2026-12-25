@@ -1,0 +1,63 @@
+<!-- SOC-Lab custom rules for Wazuh 4.14.x (IDs 100100-100122) -->
+<group name="soc_lab,windows,">
+
+  <!-- Case 1. Default rule 60204 needs 8 failures from one source IP.
+       This one counts failures per target account, so it also sees attempts spread over several IPs. -->
+  <rule id="100100" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>60122</if_matched_sid>
+    <same_field>win.eventdata.targetUserName</same_field>
+    <description>SOC-Lab: 5 failed logons for account $(win.eventdata.targetUserName) within 120 seconds</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>soc_lab_bruteforce,</group>
+  </rule>
+
+  <!-- Case 2. Default rule 92057 only covers powershell.exe started by powershell.exe.
+       This one covers every other parent process. -->
+  <rule id="100110" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.parentImage" type="pcre2" negate="yes">(?i)\\powershell\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\s[-/](e|ec|en|enc|enco|encod|encode|encoded|encodedc[a-z]*)\s+\S*[A-Za-z0-9+/=]{40,}</field>
+    <description>SOC-Lab: encoded PowerShell command started by $(win.eventdata.parentImage)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1059.001</id>
+      <id>T1027</id>
+    </mitre>
+  </rule>
+
+  <!-- Case 3. DNS query, then an external connection, from the same PowerShell process. -->
+  <rule id="100120" level="3">
+    <if_group>sysmon_event_22</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(powershell|pwsh)\.exe$</field>
+    <description>SOC-Lab: PowerShell resolved $(win.eventdata.queryName)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1071.004</id>
+    </mitre>
+  </rule>
+
+  <rule id="100121" level="6">
+    <if_sid>92101</if_sid>
+    <field name="win.eventdata.destinationIp" type="pcre2" negate="yes">(?i)^(10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.|::1$|0:0:0:0:0:0:0:1$|fe80:|f[cd][0-9a-f]{2}:)</field>
+    <description>SOC-Lab: PowerShell connected to external address $(win.eventdata.destinationIp):$(win.eventdata.destinationPort)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1071.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100122" level="10" timeframe="60">
+    <if_sid>100121</if_sid>
+    <if_matched_sid>100120</if_matched_sid>
+    <same_field>win.eventdata.processGuid</same_field>
+    <description>SOC-Lab: PowerShell DNS query followed by external connection to $(win.eventdata.destinationIp):$(win.eventdata.destinationPort)</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1071.001</id>
+    </mitre>
+  </rule>
+</group>
